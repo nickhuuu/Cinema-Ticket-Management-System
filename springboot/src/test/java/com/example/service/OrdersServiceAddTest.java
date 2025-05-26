@@ -155,14 +155,13 @@ public class OrdersServiceAddTest {
             expect(userMapper.selectById(1)).andReturn(testUser);
             expect(filmMapper.selectById(1)).andReturn(testFilm);
             
-            ordersMapper.insert(capture(orderCaptor));
-            expectLastCall().andReturn(1);
+            expect(ordersMapper.insert(capture(orderCaptor))).andReturn(1);
             
             userMapper.updateById(capture(userCaptor));
-            expectLastCall().andReturn(1);
+            expectLastCall();
             
             filmMapper.updateById(capture(filmCaptor));
-            expectLastCall().andReturn(1);
+            expectLastCall();
             
             // 激活Mock对象
             replay(filmShowMapper, userMapper, filmMapper, ordersMapper);
@@ -252,21 +251,33 @@ public class OrdersServiceAddTest {
         // 准备取消订单数据
         Orders cancelOrder = new Orders();
         cancelOrder.setId(1);
-        cancelOrder.setTime(DateUtil.format(DateUtil.offsetHour(DateUtil.date(), 2), "yyyy-MM-dd HH:mm:ss")); // 2小时后
+        cancelOrder.setTime("2023-07-01 15:00:00"); // 设置为比当前时间晚3小时，确保超过1小时的退票时间限制
         cancelOrder.setUserId(1);
         cancelOrder.setFilmId(1);
         cancelOrder.setPrice(50.0);
+        cancelOrder.setStatus("待取票"); // 确保状态为待取票
         
         // 使用Mockito模拟静态方法
         try (MockedStatic<DateUtil> dateUtilMocked = Mockito.mockStatic(DateUtil.class)) {
             // 模拟DateUtil方法
             String now = "2023-07-01 12:00:00";
             long nowTime = 1688184000000L; // 2023-07-01 12:00:00 的毫秒数
-            long showTime = 1688191200000L; // 2023-07-01 14:00:00 的毫秒数，比now晚2小时
+            long showTime = 1688194800000L; // 2023-07-01 15:00:00 的毫秒数，比now晚3小时
             
+            // 设置DateUtil静态方法的行为
             dateUtilMocked.when(DateUtil::now).thenReturn(now);
-            dateUtilMocked.when(() -> DateUtil.parse(Mockito.eq(now), Mockito.eq("yyyy-MM-dd HH:mm:ss"))).thenReturn(new DateTime(nowTime));
-            dateUtilMocked.when(() -> DateUtil.parse(Mockito.anyString(), Mockito.eq("yyyy-MM-dd HH:mm:ss"))).thenReturn(new DateTime(showTime));
+            dateUtilMocked.when(() -> DateUtil.parse(Mockito.eq(now), Mockito.eq("yyyy-MM-dd HH:mm:ss")))
+                          .thenReturn(new DateTime(nowTime));
+            dateUtilMocked.when(() -> DateUtil.parse(Mockito.eq("2023-07-01 15:00:00"), Mockito.eq("yyyy-MM-dd HH:mm:ss")))
+                          .thenReturn(new DateTime(showTime));
+            
+            // 打印调试信息
+            System.out.println("Now time: " + nowTime);
+            System.out.println("Show time: " + showTime);
+            System.out.println("Time difference: " + (showTime - nowTime) + " ms");
+            System.out.println("1 hour in ms: " + 3600000);
+            System.out.println("Now + 1 hour: " + (nowTime + 3600000));
+            System.out.println("Is (now + 1 hour > show time)? " + ((nowTime + 3600000) > showTime));
             
             // 创建捕获器
             Capture<Orders> orderCaptor = newCapture();
@@ -279,13 +290,13 @@ public class OrdersServiceAddTest {
             expect(filmMapper.selectById(1)).andReturn(testFilm);
             
             ordersMapper.updateById(capture(orderCaptor));
-            expectLastCall().andReturn(1);
+            expectLastCall();
             
             userMapper.updateById(capture(userCaptor));
-            expectLastCall().andReturn(1);
+            expectLastCall();
             
             filmMapper.updateById(capture(filmCaptor));
-            expectLastCall().andReturn(1);
+            expectLastCall();
             
             // 激活Mock对象
             replay(ordersMapper, userMapper, filmMapper);
