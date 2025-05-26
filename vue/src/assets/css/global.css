@@ -1,0 +1,70 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.1);
+}
+
+/*.btn-advanced {*/
+/*    background: linear-gradient(135deg, #e0933c, #e0933c);*/
+/*    border: 1px solid #ee9a82;*/
+/*    color: #fff;*/
+/*    border-radius: 25px;*/
+/*    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);*/
+/*    transition: transform 0.3s ease, box-shadow 0.3s ease;*/
+/*}*/
+
+/*.btn-advanced:hover {*/
+/*    transform: scale(1.05);*/
+/*    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);*/
+/*}*/
+
+/* 避免点击时改变字体颜色 */
+/*.btn-advanced:active,*/
+/*.btn-advanced:focus {*/
+/*    color: #fff !important; !* 确保字体颜色在点击时不改变 *!*/
+/*    background: linear-gradient(135deg, #ef4238, #e93b2b) !important; !* 防止背景色变化 *!*/
+/*    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important; !* 保持点击时的阴影效果 *!*/
+/*}*/
+.el-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 初始星星大小 */
+.el-rate .el-rate__item i {
+    font-size: 30px; /* 星星初始大小 */
+    transition: font-size 0.3s ease; /* 平滑过渡 */
+}
+
+/* 鼠标悬停时增大星星 */
+/*.el-rate .el-rate__item:hover i {*/
+/*    font-size: 40px; !* 鼠标悬停时增大星星 *!*/
+/*}*/
+
+.img-advanced {
+    border-radius: 15px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+    border: 2px solid #e5c7e3;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.img-advanced:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.2);
+}
