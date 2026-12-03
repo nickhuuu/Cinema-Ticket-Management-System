@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="348" height="28" viewBox="0 0 348 28" role="img" aria-label="Java 17, Spring Boot 3, Vue 3, MySQL">
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="28" viewBox="0 0 404 28" role="img" aria-label="Java 17, Spring Boot 3, Vue 3, MySQL, MIT License">
   <rect x="0" y="0" width="72" height="28" rx="5" fill="#874821"/>
   <rect x="80" y="0" width="121" height="28" rx="5" fill="#386328"/>
   <rect x="209" y="0" width="63" height="28" rx="5" fill="#176449"/>
   <rect x="280" y="0" width="68" height="28" rx="5" fill="#28587c"/>
+  <rect x="356" y="0" width="48" height="28" rx="5" fill="#5e426e"/>
   <g fill="#fff" font-family="Verdana, Geneva, sans-serif" font-size="12" text-anchor="middle">
     <text x="36" y="18">Java 17</text>
     <text x="140.5" y="18">Spring Boot 3</text>
     <text x="240.5" y="18">Vue 3</text>
     <text x="314" y="18">MySQL</text>
+    <text x="380" y="18">MIT</text>
   </g>
 </svg>
